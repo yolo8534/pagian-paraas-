@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4a0a16">
+  <meta name="description" content="La carta de la Cervecería New Castle en Aranjuez, Madrid.">
+  <title>New Castle · Cervecería en Aranjuez</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="carta.js" defer></script>
+  <script src="pagina.js" defer></script>
+</head>
+<body>
+  <header class="cabecera" id="cabecera">
+    <div class="barra">
+      <a class="marca" href="#inicio" aria-label="New Castle, ir al inicio">NEW CASTLE</a>
+      <nav id="navegacion" aria-label="Secciones principales">
+        <a href="#inicio" aria-current="location">Inicio</a>
+        <a href="#carta">La carta</a>
+        <a href="#cerveceria">La cervecería</a>
+        <a href="#visitanos">Visítanos</a>
+      </nav>
+      <button type="button" class="boton contorno abrir-reserva">Reservar mesa</button>
+      <button type="button" class="hamburguesa" aria-controls="navegacion" aria-expanded="false" aria-label="Abrir navegación">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada vino" id="inicio" aria-labelledby="titulo">
+      <div class="rotulo">
+        <p class="ceja">Aranjuez · Madrid</p>
+        <h1 id="titulo"><span>NEW CASTLE</span><small>Cervecería</small></h1>
+        <a href="#carta" class="boton claro">Ver la carta</a>
+      </div>
+    </section>
+
+    <section class="carta papel" id="carta" aria-labelledby="titulo-carta">
+      <div class="interior">
+        <h2 id="titulo-carta">Nuestra <em>carta</em></h2>
+        <div class="selector">
+          <div role="group" class="categorias" aria-label="Categorías de la carta"></div>
+          <button class="buscar" type="button" aria-expanded="false" aria-controls="busqueda" aria-label="Buscar en toda la carta">Buscar</button>
+        </div>
+        <div id="busqueda" hidden>
+          <input id="consulta" type="search" aria-label="Buscar en toda la carta" placeholder="Buscar un plato o una bebida…" autocomplete="off" maxlength="80">
+          <button type="button" aria-label="Cerrar búsqueda" class="cerrar-busqueda">Cerrar</button>
+        </div>
+        <p id="estado-carta" role="status" class="solo-lector"></p>
+        <div id="platos"></div>
+        <noscript>Activa JavaScript para consultar los platos y los precios.</noscript>
+        <p class="alergenos">Si tienes alguna alergia o intolerancia, consulta con nuestro equipo.</p>
+      </div>
+    </section>
+
+    <section class="galeria vino" id="cerveceria" aria-labelledby="titulo-galeria">
+      <div class="interior">
+        <p class="ceja">New Castle</p>
+        <h2 id="titulo-galeria">La <em>cervecería</em></h2>
+        <p class="prosa">Una caña en la barra, unas croquetas al centro y una paella para compartir. Así nos gusta disfrutar de Aranjuez.</p>
+      </div>
+    </section>
+
+    <section id="visitanos" class="visita papel" aria-labelledby="titulo-visita">
+      <div class="interior">
+        <p class="ceja">Visítanos</p>
+        <h2 id="titulo-visita">Nos vemos en <em>Aranjuez</em></h2>
+        <p class="direccion">Cervecería New Castle · Aranjuez, Madrid</p>
+        <div class="acciones">
+          <button type="button" class="boton oscuro abrir-reserva">Reservar mesa</button>
+          <a class="boton contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Cervecer%C3%ADa%20New%20Castle%20Aranjuez%20Madrid" target="_blank" rel="noopener noreferrer">Buscar en Maps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="vino">
+    <span>© Cervecería New Castle</span>
+    <a href="#inicio">Volver arriba</a>
+  </footer>
+
+  <dialog id="reservas" class="papel" aria-labelledby="titulo-reservas">
+    <button type="button" class="cerrar" aria-label="Cerrar reserva">Cerrar</button>
+    <p class="ceja">New Castle · Aranjuez</p>
+    <h2 id="titulo-reservas">Reservar <em>mesa</em></h2>
+    <p id="nota-reserva">Vista previa. Puedes preparar un mensaje para el local.</p>
+    <form id="solicitud">
+      <label>Personas
+        <input id="personas" type="number" value="2" min="1" required>
+      </label>
+      <div class="fila">
+        <label>Fecha<input type="date" id="fecha" required></label>
+        <label>Hora de Madrid<input type="time" id="hora" required></label>
+      </div>
+      <label>Nombre <span>(opcional)</span><input type="text" id="cliente" maxlength="60"></label>
+      <button class="boton oscuro" type="submit">Preparar mensaje</button>
+    </form>
+    <div id="borrador" hidden>
+      <label for="texto">Tu mensaje</label>
+      <textarea id="texto" readonly rows="4"></textarea>
+      <button type="button" class="boton oscuro" id="copiar-mensaje">Copiar mensaje</button>
+      <p id="confirmacion" role="status"></p>
+      <button type="button" id="editar">Modificar los datos</button>
+    </div>
+  </dialog>
+</body>
+</html>
