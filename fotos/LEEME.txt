@@ -1,0 +1,21 @@
+NEW CASTLE  ·  FOTOGRAFÍAS
+
+La galería tiene tres espacios. Mientras llegan las fotografías, se muestran las ilustraciones de la carta.
+
+1. Guarda aquí las fotos como fachada.jpg, barra.jpg y mesa.jpg.
+   Usa fotos verticales con el motivo principal centrado. El marco superior es curvo.
+   Un tamaño de 1200 × 1500 píxeles suele ir bien.
+
+2. Abre index.html en un editor de texto. Busca el bloque con class="album" y cambia estas rutas de las etiquetas img.
+
+   arte/fachada.webp    →    fotos/fachada.jpg
+   arte/copas.webp      →    fotos/barra.jpg
+   arte/paella.webp     →    fotos/mesa.jpg
+
+   Cambia también el texto de cada atributo alt para describir la foto real.
+
+3. Guarda y abre index.html en el navegador. Cada fotografía llenará su marco y se podrá ampliar.
+
+Para modificar un plato o un precio, edita carta.js. Usa un punto en las cantidades decimales, por ejemplo 3.50. La web mostrará 3,50 €.
+
+La vista portátil es una copia independiente del diseño inicial. Los cambios se verán en index.html.
